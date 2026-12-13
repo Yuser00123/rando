@@ -98,7 +98,3 @@ button:active{
     animation-iteration-count: 1;
     animation-timing-function: ease-in-out;
 }
-
-.fact{
-    transform: rotate(2.5deg);
-}
