@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #fcd34d, #f59e0b);
+    background-attachment: fixed;
+    background-size: cover;
+    font-family: 'Fredoka', system-ui;
+    letter-spacing: 0.05em;
+    font-size: 20px;
+}
+
+.wavy-text {
+    text-decoration: underline wavy teal;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 90%;
+    height: auto;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 4px solid black;
+    border-radius: 6px;
+    box-shadow: 5px 10px grey;
+    animation-name: intr;
+    animation-duration: 1.5s;
+    animation-timing-function: ease;
+    animation-fill-mode: forwards;
+    gap: 15px;
+}
+
+@keyframes intr{
+    from{
+        opacity: 0;
+        transform: scale(0);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1) rotate(-2.5deg);
+    }
+}
+
+button{
+    width: 25%;
+    height: 40px;
+    border: 2px solid black;
+    border-radius: 5px;
+    background-color: white-smoke;
+    margin: 10px;
+}
+
+.btn-container{
+    width: 100%;
+    height: auto;
+}
