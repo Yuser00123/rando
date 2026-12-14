@@ -53,7 +53,7 @@ body{
 
 button{
     width: 25%;
-    height: 50px;
+    height: auto;
     border: 2px solid black;
     border-radius: 5px;
     background-color: white-smoke;
@@ -129,6 +129,8 @@ img{
 
 .bgt{
     background: linear-gradient(180deg, #40e0d0, #005f66);
+    background-attachment: fixed;
+    background-size: cover;
 }
 
 @keyframes updown{
@@ -150,5 +152,10 @@ img{
     font-family: 'Libre Bodoni', system-ui;
     font-size: 17px;
     text-align: right;
-    color: grey;
+    color: black;
+}
+
+.btn-container2{
+    width: 85%;
+    height: auto;
 }
