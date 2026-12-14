@@ -9,6 +9,9 @@
         <div class="container">
             <img src="{{ url_for('static', filename='cross.png') }}">
             <p class="content">{{ error_message }}</p>
+            <button onclick="go_to_home()">Go To Home</button>
         </div>
+        <script src="{{ url_for('static', filename='script.js') }}">
+        </script>
     </body>
 </html>
