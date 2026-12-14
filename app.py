@@ -9,7 +9,7 @@ NINJA_API_KEY = os.environ.get('NINJA_API_KEY')
 
 joke_url = "https://api.api-ninjas.com/v1/jokes"
 
-quote_url = "https://api.apiverve.com/v1/randomquote"
+quote_url = os.environ.get('QUOTE_URL')
 API_VERSE_KEY = os.environ.get('API_VERSE_KEY')
 
 def render_error(error_message):
@@ -66,15 +66,13 @@ def random_quote():
         response = requests.get(quote_url, headers=quote_headers)
         if response.status_code == 200:
             data = response.json()
-            quote = data['data']['quote']
-            author = data['data']['author']
+            quote = data['quote']
+            author = data['author']
             return render_template('quote.html', quote=quote, author=author)
         else:
             data = response.json()
-            error_reason = data['error']
-            error_message = data['message']
-            error_string = f"{error_reason} : {error_message}"
-            return render_error(error_string)
+            error_reason = data['detail']
+            return render_error(error_reason)
     except Exception as e:
         text = f"Error occured: {str(e)}"
         return render_error(text)
