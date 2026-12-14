@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Quote</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body class="bgt">
+        <h1 class="wavy-text">RANDOM QUOTE</h1>
+        <div class="quote-box">
+            <p class="content quote">”{{ quote }}”</p>
+            <div class="author">
+                <p class="author-name">- {{ author }}</p>
+            </div>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Quote</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

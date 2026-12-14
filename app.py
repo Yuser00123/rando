@@ -68,7 +68,7 @@ def random_quote():
             data = response.json()
             quote = data['data']['quote']
             author = data['data']['author']
-            return render_template('quote.htmk', quote=quote, author=author)
+            return render_template('quote.html', quote=quote, author=author)
         else:
             data = response.json()
             error_reason = data['error']
