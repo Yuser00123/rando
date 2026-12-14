@@ -98,3 +98,12 @@ button:active{
     animation-iteration-count: 1;
     animation-timing-function: ease-in-out;
 }
+
+img{
+    width: 75%;
+    height: auto;
+}
+
+.content{
+    font-size: 25px;
+}

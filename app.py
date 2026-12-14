@@ -30,10 +30,10 @@ def random_fact():
         else:
             data = response.json()
             text = data["error"]
-            render_error(text)
+            return render_error(text)
     except Exception as e:
         text = f"Error occurred: {str(e)}"
-        render_error(text)
+        return render_error(text)
     
 @app.route('/random-joke')
 def random_joke():
@@ -49,10 +49,10 @@ def random_joke():
         else:
             data = response.json()
             text = data["error"]
-            render_error(text)
+            return render_error(text)
     except Exception as e:
         text = f"Error occured: {str(e)}"
-        render_error(text)
+        return render_error(text)
 
 if __name__ == '__main__':
     app.run(debug=True)

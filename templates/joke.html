@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Joke</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <h1 class="wavy-text">RANDOM JOKE</h1>
+        <div class="container">
+            <p class="content">{{ joke }}</p>
+        </div>
+    </body>
+</html>
