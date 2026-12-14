@@ -9,6 +9,9 @@ NINJA_API_KEY = os.environ.get('NINJA_API_KEY')
 
 joke_url = "https://api.api-ninjas.com/v1/jokes"
 
+quote_url = "https://api.apiverve.com/v1/randomquote"
+API_VERSE_KEY = os.environ.get('API_VERSE_KEY')
+
 def render_error(error_message):
     return render_template('error.html', error_message=error_message)
 
@@ -50,6 +53,28 @@ def random_joke():
             data = response.json()
             text = data["error"]
             return render_error(text)
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
+
+@app.route('/random-quote')
+def random_quote():
+    try:
+        quote_headers = {
+            'x-api-key': API_VERSE_KEY
+        }
+        response = requests.get(quote_url, headers=quote_headers)
+        if response.status_code == 200:
+            data = response.json()
+            quote = data['data']['quote']
+            author = data['data']['author']
+            return render_template('quote.htmk', quote=quote, author=author)
+        else:
+            data = response.json()
+            error_reason = data['error']
+            error_message = data['message']
+            error_string = f"{error_reason} : {error_message}"
+            return render_error(error_string)
     except Exception as e:
         text = f"Error occured: {str(e)}"
         return render_error(text)
