@@ -70,7 +70,6 @@ button{
 .btn-container{
     width: 100%;
     height: auto;
-    align-items: center;
 }
 
 @keyframes btn{
