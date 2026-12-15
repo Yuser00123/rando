@@ -164,3 +164,9 @@ img{
     justify-content: center;
     gap: 15px;
 }
+
+.adv{
+    background: linear-gradient(135deg, #F5E6AD 0%, #F13C77 100%);
+    background-attachment: fixed;
+    background-size: cover;
+}
