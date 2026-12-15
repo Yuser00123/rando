@@ -12,6 +12,8 @@ joke_url = "https://api.api-ninjas.com/v1/jokes"
 quote_url = os.environ.get('QUOTE_URL')
 API_VERSE_KEY = os.environ.get('API_VERSE_KEY')
 
+advice_url = "https://api.adviceslip.com/advice"
+
 def render_error(error_message):
     return render_template('error.html', error_message=error_message)
 
@@ -75,6 +77,22 @@ def random_quote():
             return render_error(error_reason)
     except Exception as e:
         text = f"Error occured: {str(e)}"
+        return render_error(text)
+
+@app.route('/random-advice')
+def random_advice():
+    try:
+        response = requests.get(advice_url)
+        if response.status_code == 200:
+            data = response.json()
+            advice = data['slip']['advice']
+            return render_template('advice.html', advice=advice)
+        else:
+            data = response.json()
+            text = data['message']['text']
+            return render_error(text)
+    except Exception as e:
+        text =f"Error occured: {str(e)}"
         return render_error(text)
 
 if __name__ == '__main__':
