@@ -70,6 +70,7 @@ button{
 .btn-container{
     width: 100%;
     height: auto;
+    align-items: center;
 }
 
 @keyframes btn{
@@ -188,5 +189,5 @@ img{
     animation-timing-function: ease-in-out;
     animation-direction: alternate;
     animation-duration: 2s;
-    font-size: 22.5px;
+    font-size: 25px;
 }
