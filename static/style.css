@@ -187,7 +187,7 @@ img{
     animation-iteration-count: infinite;
     animation-timing-function: ease-in-out;
     animation-direction: alternate;
-    animation-duration: 2s;
+    animation-duration: 1s;
     font-size: 25px;
 }
 
