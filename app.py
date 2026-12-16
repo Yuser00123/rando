@@ -20,7 +20,7 @@ places_name_url = "https://user-cdn.hackclub-assets.com/01a27d25-db8d-7fe6-b664-
 places_detail_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 
 
-wiki_headers = {'User-Agent': 'Rando/1.0 (https://github.com/Yuser00123/rando)'}
+wiki_headers = {'User-Agent': 'Rando/1.0 (https://rando-rosy.vercel.app/)'}
 def render_error(error_message):
     return render_template('error.html', error_message=error_message)
 
@@ -105,12 +105,12 @@ def random_advice():
 @app.route('/random-place')
 def randomized_place():
     try:
-        place_response = requests.get(places_name_url, headers=wiki_headers)
+        place_response = requests.get(places_name_url)
         if place_response.status_code == 200:
             place_data = place_response.json()
             random_place = place_data[random.randint(0, len(place_data)-1)]
             try:
-                place_detail_response = requests.get(places_detail_url + urllib.parse.quote(random_place, safe=''))
+                place_detail_response = requests.get(places_detail_url + urllib.parse.quote(random_place, safe=''), headers=wiki_headers)
                 if place_detail_response.status_code == 200:
                     place_detail_data = place_detail_response.json()
                     place_title = place_detail_data['title']
