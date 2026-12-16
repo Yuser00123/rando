@@ -10,7 +10,7 @@
         <div class="container">
             <p>Welcome to Rando, a website where you can get random things. From random quotes to random videos. Click any button to proceed :-</p>
             <div class="btn-container">
-                <button>Get Random Number</button>
+                <button onclick="window.location.href=`{{ url_for('random_number_page') }}`">Get Random Number</button>
                 <button onclick="window.location.href=`{{ url_for('random_fact') }}`">Get Random Fact</button>
                 <button onclick="window.location.href=`{{ url_for('random_joke') }}`">Get Random Joke</button>
                 <button onclick="window.location.href=`{{ url_for('random_quote') }}`">Get Random Quote</button>
