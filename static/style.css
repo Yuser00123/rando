@@ -197,3 +197,17 @@ img{
 a{
     color: yellow;
 }
+
+.pbg{
+    background: linear-gradient(45deg, #f57600, #c44601);
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+.place-name{
+    font-size: 25px;
+}
+
+.description, .wiki-link{
+    font-size: 16px;
+}

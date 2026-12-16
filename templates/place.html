@@ -5,11 +5,11 @@
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
         <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     </head>
-    <body>
+    <body class="pbg">
         <h1 class="wavy-text">Random Place</h1>
         <div class="content-box">
             <img src="{{ img_url }}" alt="{{ place_name }}">
-            <p class="place-name">{{ place_name }}</p>
+            <p class="place-name"><strong>{{ place_name }}</strong></p>
             <p class="description">{{ description }}</p>
             <p class="wiki-link">Read more <a href="{{ wikipedia_url }}">here</a></p>
         </div>
