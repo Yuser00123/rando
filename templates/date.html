@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Date</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body>
+        <h1>Random Date</h1>
+        <div class="content-box">
+            <h1 class="date">{{ date }}</h1>
+            <p>{{ description }}</p>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Date</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

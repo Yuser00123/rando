@@ -19,6 +19,35 @@ advice_url = "https://api.adviceslip.com/advice"
 places_name_url = "https://user-cdn.hackclub-assets.com/01a27d25-db8d-7fe6-b664-4fd0c055b017/place_names%20%281%29.json"
 places_detail_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 
+month_days = {
+    '1': 31,
+    '2': 28,
+    '3': 31,
+    '4': 30,
+    '5': 31,
+    '6': 30,
+    '7': 31,
+    '8': 31,
+    '9': 30,
+    '10': 31,
+    '11': 30,
+    '12': 31
+}
+
+months = {
+    '1': 'January',
+    '2': 'February',
+    '3': 'March',
+    '4': 'April',
+    '5': 'May',
+    '6': 'June',
+    '7': 'July',
+    '8': 'August',
+    '9': 'September',
+    '10': 'October',
+    '11': 'November',
+    '12': 'December'
+}
 
 wiki_headers = {'User-Agent': 'Rando/1.0 (https://rando-rosy.vercel.app/)'}
 def render_error(error_message):
@@ -34,7 +63,7 @@ def random_fact():
         fact_headers = {
             'X-Api-Key': NINJA_API_KEY
         }
-        response = requests.get(fact_url, headers=fact_headers)
+        response = requests.get(fact_url, headers=fact_headers, timeout=10)
         if response.status_code == 200:
             data = response.json()
             fact = data[0]['fact']
@@ -53,7 +82,7 @@ def random_joke():
         joke_headers = {
             'X-Api-Key': NINJA_API_KEY
         }
-        response = requests.get(joke_url, headers=joke_headers)
+        response = requests.get(joke_url, headers=joke_headers, timeout=10)
         if response.status_code == 200:
             data = response.json()
             joke = data[0]['joke']
@@ -72,7 +101,7 @@ def random_quote():
         quote_headers = {
             'x-api-key': API_VERSE_KEY
         }
-        response = requests.get(quote_url, headers=quote_headers)
+        response = requests.get(quote_url, headers=quote_headers, timeout=10)
         if response.status_code == 200:
             data = response.json()
             quote = data['quote']
@@ -89,7 +118,7 @@ def random_quote():
 @app.route('/random-advice')
 def random_advice():
     try:
-        response = requests.get(advice_url)
+        response = requests.get(advice_url, timeout=10)
         if response.status_code == 200:
             data = response.json()
             advice = data['slip']['advice']
@@ -105,12 +134,12 @@ def random_advice():
 @app.route('/random-place')
 def randomized_place():
     try:
-        place_response = requests.get(places_name_url)
+        place_response = requests.get(places_name_url, timeout=10)
         if place_response.status_code == 200:
             place_data = place_response.json()
             random_place = place_data[random.randint(0, len(place_data)-1)]
             try:
-                place_detail_response = requests.get(places_detail_url + urllib.parse.quote(random_place, safe=''), headers=wiki_headers)
+                place_detail_response = requests.get(places_detail_url + urllib.parse.quote(random_place, safe=''), headers=wiki_headers, timeout=10)
                 if place_detail_response.status_code == 200:
                     place_detail_data = place_detail_response.json()
                     place_title = place_detail_data['title']
@@ -144,7 +173,29 @@ def rand_num():
         random_number = random.randint(int(min_num), int(max_num))
         return render_template('number.html', hid_or_shw='show', random_number=random_number)
     
+@app.route('/random-date')
+def random_date():
+    random_month = random.randint(1, 12)
+    random_date = random.randint(1, month_days[str(random_month)])
+    day_url = f"https://today.zenquotes.io/api/{random_month}/{random_date}"
+    try:
+        response = requests.get(day_url, timeout=10)
+        if response.status_code == 200:
+            data = response.json()
+            random_data_list = data['data']['Events']
+            random_event_data = random_data_list[random.randint(0, len(random_data_list)-1)]
+            description = random_event_data['text']
+            year = description.split(' ')[0]
+            chose_date = str(random_date) + ' ' + months[str(random_month)] + ' ' + year
+            return render_template('date.html', description=description, date=chose_date)
+        else:
+            data = response.json()
+            text = str(data)
+            return render_error(text)
 
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
 
 
 if __name__ == '__main__':
