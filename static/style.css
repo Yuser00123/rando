@@ -223,3 +223,12 @@ a{
     background-attachment: fixed;
     background-size: cover;
 }
+
+.hide{
+    display: none;
+}
+
+.show{
+    display: flex;
+    font-size: 20px;
+}

@@ -133,6 +133,19 @@ def randomized_place():
         text = f"Error occured: {str(e)}"
         return render_error(text)
 
+@app.route('/random-number')
+def random_number_page():
+    return render_template('number.html', hid_or_shw='hide')
+
+@app.route('/random-num', methods=['POST'])
+def rand_num():
+        min_num = request.form['min'].strip()
+        max_num = request.form['max'].strip()
+        random_number = random.randint(int(min_num), int(max_num))
+        return render_template('number.html', hid_or_shw='show', random_number=random_number)
+    
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)
