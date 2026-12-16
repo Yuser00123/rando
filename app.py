@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 import requests
 import os
 import random
+import urllib
 
 app = Flask(__name__)
 
@@ -100,14 +101,14 @@ def random_advice():
         return render_error(text)
 
 @app.route('/random-place')
-def random_place():
+def randomized_place():
     try:
         place_response = requests.get(places_name_url)
         if place_response.status_code == 200:
             place_data = place_response.json()
             random_place = place_data[random.randint(0, len(place_data)-1)]
             try:
-                place_detail_response = requests.get(places_detail_url + random_place)
+                place_detail_response = requests.get(places_detail_url + urllib.parse.quote(random_place, safe=''))
                 if place_detail_response.status_code == 200:
                     place_detail_data = place_detail_response.json()
                     place_title = place_detail_data['title']
@@ -120,7 +121,7 @@ def random_place():
                     text = f"Error {data['status']}: {data['type']}"
                     return render_error(text)
             except Exception as e:
-                text = f"Error occcured: {str(e)}"
+                text = f"Error occured: {str(e)}"
                 return render_error(text)
         else:
             data = place_response.json()
