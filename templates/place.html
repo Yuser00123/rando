@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Place</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body>
+        <h1 class="wavy-text">Random Place</h1>
+        <div class="content-box">
+            <img src="{{ img_url }}" alt="{{ place_name }}">
+            <p class="place-name">{{ place_name }}</p>
+            <p class="description">{{ description }}</p>
+            <p class="wiki-link">Read more <a href="{{ wikipedia_url }}">here</a></p>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Place</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

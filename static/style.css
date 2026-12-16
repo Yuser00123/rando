@@ -190,3 +190,7 @@ img{
     animation-duration: 2s;
     font-size: 25px;
 }
+
+a{
+    color: yellow;
+}

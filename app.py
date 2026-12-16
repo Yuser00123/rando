@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 import requests
 import os
+import random
 
 app = Flask(__name__)
 
@@ -13,6 +14,9 @@ quote_url = os.environ.get('QUOTE_URL')
 API_VERSE_KEY = os.environ.get('API_VERSE_KEY')
 
 advice_url = "https://api.adviceslip.com/advice"
+
+places_name_url = "https://user-cdn.hackclub-assets.com/01a27d25-db8d-7fe6-b664-4fd0c055b017/place_names%20%281%29.json"
+places_detail_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 
 def render_error(error_message):
     return render_template('error.html', error_message=error_message)
@@ -94,6 +98,38 @@ def random_advice():
     except Exception as e:
         text =f"Error occured: {str(e)}"
         return render_error(text)
+
+@app.route('/random-place')
+def random_place():
+    try:
+        place_response = requests.get(places_name_url)
+        if place_response.status_code == 200:
+            place_data = place_response.json()
+            random_place = place_data[random.randint(0, len(place_data)-1)]
+            try:
+                place_detail_response = requests.get(places_detail_url + random_place)
+                if place_detail_response.status_code == 200:
+                    place_detail_data = place_detail_response.json()
+                    place_title = place_detail_data['title']
+                    place_image = place_detail_data['originalimage']['source']
+                    place_description = place_detail_data['extract']
+                    place_wikipedia_content = place_detail_data['content_urls']['desktop']['page']
+                    return render_template('place.html', place_name=place_title, description=place_description, img_url=place_image, wikipedia_url=place_wikipedia_content)
+                else:
+                    data = place_detail_response.json()
+                    text = f"Error {data['status']}: {data['type']}"
+                    return render_error(text)
+            except Exception as e:
+                text = f"Error occcured: {str(e)}"
+                return render_error(text)
+        else:
+            data = place_response.json()
+            text = str(data)
+            return render_error(text)
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
