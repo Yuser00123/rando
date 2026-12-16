@@ -19,6 +19,8 @@ advice_url = "https://api.adviceslip.com/advice"
 places_name_url = "https://user-cdn.hackclub-assets.com/01a27d25-db8d-7fe6-b664-4fd0c055b017/place_names%20%281%29.json"
 places_detail_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 
+
+wiki_headers = {'User-Agent': 'Rando/1.0 (https://github.com/Yuser00123/rando)'}
 def render_error(error_message):
     return render_template('error.html', error_message=error_message)
 
@@ -103,7 +105,7 @@ def random_advice():
 @app.route('/random-place')
 def randomized_place():
     try:
-        place_response = requests.get(places_name_url)
+        place_response = requests.get(places_name_url, headers=wiki_headers)
         if place_response.status_code == 200:
             place_data = place_response.json()
             random_place = place_data[random.randint(0, len(place_data)-1)]
