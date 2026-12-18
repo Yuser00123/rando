@@ -204,7 +204,8 @@ def random_food():
     try:
         response = requests.get(food_url)
         if response.status_code == 200:
-            data = response.json()
+            res_data = response.json()
+            data = res_data['meals']
             food_name = data[0]['strMeal']
             food_country = data[0]['strCountry']
             food_recipe_raw = data[0]['strInstructions']
