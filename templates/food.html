@@ -11,12 +11,12 @@
             <h1>{{ food_name }}</h1>
             <img src="{{ food_image }}">
             <div class="food-origin">
-                <p>{{ origin }}</p>
+                <p><b>Country of origin: </b>{{ origin }}</p>
             </div>
             <div class="ingredients">
-                <p>{{ ingredients }}</p>
+                <p><b>Ingredients: </b>{{ ingredients }}</p>
             </div>
-            <p class="recipe">{{ recipe }}</p>
+            <p class="recipe"><b>Recipe: </b>{{ recipe }}</p>
         </div>
         <div class="btn-container2">
             <button onclick="window.location.reload()">Get Another Food</button>
