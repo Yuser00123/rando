@@ -19,6 +19,8 @@ advice_url = "https://api.adviceslip.com/advice"
 places_name_url = "https://user-cdn.hackclub-assets.com/01a27d25-db8d-7fe6-b664-4fd0c055b017/place_names%20%281%29.json"
 places_detail_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 
+food_url = "https://www.themealdb.com/api/json/v1/1/random.php"
+
 month_days = {
     '1': 31,
     '2': 28,
@@ -193,6 +195,46 @@ def random_date():
             text = str(data)
             return render_error(text)
 
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
+
+@app.route('/random-food')
+def random_food():
+    try:
+        response = requests.get(food_url)
+        if response.status_code == 200:
+            data = response.json()
+            food_name = data[0]['strMeal']
+            food_country = data[0]['strCountry']
+            food_recipe_raw = data[0]['strInstructions']
+            splitted_recipe = food_recipe_raw.split()
+            food_recipe = " ".join(splitted_recipe)
+            food_image_raw = data[0]['strMealThumb']
+            food_image_splitted = food_image_raw.split('\\')
+            food_image = ''.join(food_image_splitted)
+            ing_str = 'strIngredient'
+            ingredients = []
+            for i in range(1, 21):
+                if data[0][ing_str + str(i)] != "":
+                    ingredients.append(data[0][ing_str + str(i)])
+                else:
+                    break
+            mes_str = 'strMeasure'
+            measures = []
+            for i in range(1, 21):
+                if data[0][mes_str + str(i)] != "":
+                    measures.append(data[0][mes_str + str(i)])
+                else:
+                    break
+            ingredients_with_measurements = []
+            for i in range(0, len(measures)):
+                ingredients_with_measurements.append(ingredients[i] + " - " + measures[i])
+            final_ing_string = ", ".join(ingredients_with_measurements)
+            return render_template('food.html', food_name=food_name, origin=food_country, recipe=food_recipe, food_image=food_image, ingredients=final_ing_string)
+        else:
+            data = response.json()
+            return render_error(str(data))
     except Exception as e:
         text = f"Error occured: {str(e)}"
         return render_error(text)
