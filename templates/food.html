@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Food</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body class="rfbg">
+        <h1 class="wavy-text">Random Food</h1>
+        <div class="content-box">
+            <h1>{{ food_name }}</h1>
+            <img src="{{ food_image }}">
+            <div class="food-origin">
+                <p>{{ origin }}</p>
+            </div>
+            <div class="ingredients">
+                <p>{{ ingredients }}</p>
+            </div>
+            <p class="recipe">{{ recipe }}</p>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Food</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

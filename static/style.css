@@ -232,3 +232,22 @@ a{
     display: flex;
     font-size: 20px;
 }
+
+.food-origin, .ingredients{
+    width: 100%;
+    height: auto;
+    margin: 4px;
+    display: flex;
+    text-align: left;
+    font-size: 17px;
+}
+
+.rfbg{
+    background: linear-gradient(180deg, #02aabd, #00cdac);
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+.recipe{
+    font-size: 20px;
+}
