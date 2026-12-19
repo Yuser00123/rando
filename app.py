@@ -172,8 +172,14 @@ def random_number_page():
 def rand_num():
         min_num = request.form['min'].strip()
         max_num = request.form['max'].strip()
-        random_number = random.randint(int(min_num), int(max_num))
-        return render_template('number.html', hid_or_shw='show', random_number=random_number)
+        if min_num < max_num:
+            random_number = random.randint(int(min_num), int(max_num))
+            return render_template('number.html', hid_or_shw='show', random_number=random_number)
+        elif min_num == max_num:
+            return render_template('number.html', hid_or_show='show', random_number=min_num)
+        else:
+            text = f"Error: Min_num({min_num}) cannot be greater than max_num({max_num})."
+            return render_error(text)
     
 @app.route('/random-date')
 def random_date():
