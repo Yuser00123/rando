@@ -21,6 +21,28 @@ places_detail_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 
 food_url = "https://www.themealdb.com/api/json/v1/1/random.php"
 
+ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
+AI_API_KEY = os.environ.get('AI_API_KEY')
+ai_headers = {
+    'Authorization': f"Bearer {AI_API_KEY}"
+}
+
+ai_params = {
+    'model': 'openrouter/free',
+    'messages': [
+        {
+            'role': 'system',
+            'content': 'You have to give normal and casual and doable tasks. Always use plain english for output. Your given task should not exceed 400 words.'
+        },
+        {
+            'role': 'user',
+            'content': 'Give me a task which can be done at anywhere in the world and in any weather, indoor or outdoor.'
+        }
+    ],
+    'max_tokens': 3000,
+    'temperature': 0.7
+}
+
 month_days = {
     '1': 31,
     '2': 28,
@@ -240,6 +262,22 @@ def random_food():
         else:
             data = response.json()
             return render_error(str(data))
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
+
+@app.route('/random-task')
+def random_task():
+    try:
+        response = requests.post(ai_api_url, headers=ai_headers, json=ai_params)
+        if response.status_code == 200:
+            data = response.json()
+            task = data['choices'][0]['message']['content']
+            return render_template('task.html', task=task)
+        else:
+            data = response.json()
+            error_text = str(data['error'])
+            return render_error(error_text)
     except Exception as e:
         text = f"Error occured: {str(e)}"
         return render_error(text)
