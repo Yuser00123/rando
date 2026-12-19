@@ -223,16 +223,14 @@ def random_food():
                     break
             mes_str = 'strMeasure'
             measures = []
-            for i in range(1, 21):
-                if data[0][mes_str + str(i)] != "":
-                    measures.append(data[0][mes_str + str(i)])
-                else:
-                    break
+            for i in range(1, len(ingredients)+1):
+                measures.append(data[0][mes_str + str(i)])
+
             ingredients_with_measurements = []
             for i in range(0, len(measures)):
                 ingredients_with_measurements.append(ingredients[i] + " - " + measures[i])
             final_ing_string = ", ".join(ingredients_with_measurements)
-            return render_template('food.html', food_name=food_name, origin=food_country, recipe=food_recipe, food_image=food_image, ingredients=final_ing_string)
+            return render_template('food.html', food_name=food_name, origin=food_country, recipe=food_recipe.capitalize(), food_image=food_image, ingredients=final_ing_string)
         else:
             data = response.json()
             return render_error(str(data))

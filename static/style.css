@@ -236,7 +236,7 @@ a{
 .food-origin, .ingredients{
     width: 100%;
     height: auto;
-    margin: 4px;
+    margin: 2px;
     display: flex;
     text-align: left;
     font-size: 17px;
