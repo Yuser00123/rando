@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Task</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+    </head>
+    <body class="tkbg">
+        <h1 class="wavy-text">Random task</h1>
+        <div class="content-box">
+            <h2>The Task</h2>
+            <p>{{ task }}</p>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Task</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

@@ -256,3 +256,9 @@ img{
     width: 75%;
     height: auto;
 }
+
+.tkbg{
+    background: linear-gradient(180deg, #14686c 0%, #74d7bf 50%, #ffba7e 100%);
+    background-attachment: fixed;
+    background-size: cover;
+}
