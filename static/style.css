@@ -99,7 +99,7 @@ button:active{
     animation-timing-function: ease-in-out;
 }
 
-img{
+.imgc{
     width: 75%;
     height: auto;
     border: 1px solid black;
