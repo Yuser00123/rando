@@ -32,11 +32,11 @@ ai_params = {
     'messages': [
         {
             'role': 'system',
-            'content': 'You have to give normal and casual and doable tasks. Always use plain english for output. Your given task should not exceed 400 words.'
+            'content': 'You have to give normal and casual and doable tasks. Always use plain english for output. Your given task should not exceed 400 words. Also don\'t use asteriks(*) also in the output only plain english words. The task could be completed by teenager.'
         },
         {
             'role': 'user',
-            'content': 'Give me a task which can be done at anywhere in the world and in any weather, indoor or outdoor.'
+            'content': 'Give me a random doable task.'
         }
     ],
     'max_tokens': 3000,
