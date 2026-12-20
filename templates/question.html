@@ -17,7 +17,7 @@
                 </form>
             </div>
             <div class="ans" id="ans-is-crrct">
-                <p class="correct">You answer {{ answer }} is correct!</p>
+                <p class="correct"></p>
             </div>
             <div class="ans" id="ans-is-wrng">
                 <p class="wrong"></p>
@@ -32,7 +32,7 @@
             const c_answer = {{ answer | tojson }};
             let form = document.getElementById('q-ans');
             let correct_element = document.getElementById('ans-is-crrct');
-            let wrong_element = document.getElementById('and-is-wrng');
+            let wrong_element = document.getElementById('ans-is-wrng');
             let ca = document.getElementByClass('correct');
             let wa = document.getElementByClass('wrong');
             correct_element.classList.add('hide');
