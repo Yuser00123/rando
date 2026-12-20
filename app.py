@@ -294,6 +294,7 @@ def random_task():
 
 @app.route('/random-question')
 def random_question():
+    global answer, question
     try:
         response = requests.get(question_url, headers=question_headers)
         if response.status_code == 200:
@@ -311,6 +312,7 @@ def random_question():
 
 @app.route('/answer', methods=['POST'])
 def answer():
+    global answer, question
     user_ans = request.form['answer'].strip().lower()
     if user_ans == answer:
         return render_template('question.html', hide_or_show='show', answer=answer, hide_or_not='hide', question=question)
