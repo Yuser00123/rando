@@ -309,7 +309,7 @@ def random_question():
         text = f"Error occured: {str(e)}"
         return render_error(text)
 
-@app.route('/answer')
+@app.route('/answer', methods=['POST'])
 def answer():
     user_ans = request.form['answer'].strip().lower()
     if user_ans == answer:
