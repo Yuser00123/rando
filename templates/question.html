@@ -29,7 +29,7 @@
         </div>
         <script src="{{ url_for('static', filename='script.js') }}"></script>
         <script>
-            const answer = {{ answer | tojson }};
+            const c_answer = {{ answer | tojson }};
             let form = document.getElementById('q-ans');
             let correct_element = document.getElementById('ans-is-crrct');
             let wrong_element = document.getElementById('and-is-wrng');
@@ -45,9 +45,9 @@
                 var user_answer = ans_data.get('answer').trim().toLowerCase();
             
             
-                if (user_answer !== answer) {
+                if (user_answer !== c_answer) {
                     wrong_element.classList.remove('hide');
-                    wa.innerHTML = `Your answer ${user_answer} is wrong, the correct answer was ${answer}...`;
+                    wa.innerHTML = `Your answer ${user_answer} is wrong, the correct answer was ${c_answer}...`;
                 } else {
                     correct_element.classList.remove('hide');
                     ca.innerHTML = `You answer ${user_answer} is correct!`;
