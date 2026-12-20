@@ -11,16 +11,16 @@
             <h1>Question</h1>
             <p><b>Question: </b>{{ question }}</p>
             <div>
-                <form method="POST" action="/answer">
+                <form method="POST" action="/answer" id="q-ans">
                     <input name="answer" placeholder="Enter answer" id="answer" required>
-                    <button>Submit</button>
+                    <button type='submit'>Submit</button>
                 </form>
             </div>
-            <div class="{{ hide_or_show }} ans">
+            <div class="ans" id="ans-is-crrct">
                 <p class="correct">You answer {{ answer }} is correct!</p>
             </div>
-            <div class="{{ hide_or_not }} ans">
-                <p class="wrong">You answer {{ usr_ans }} is wrong. The correct answer is {{ answer }}...</p>
+            <div class="ans" id="ans-is-wrng">
+                <p class="wrong"></p>
             </div>
         </div>
         <div class="btn-container2">
@@ -28,6 +28,31 @@
             <button onclick="go_to_home()">Go To Home</button>
         </div>
         <script src="{{ url_for('static', filename='script.js') }}"></script>
+        <script>
+            const answer = {{ answer | tojson }};
+            let form = document.getElementById('q-ans');
+            let correct_element = document.getElementById('ans-is-crrct');
+            let wrong_element = document.getElementById('and-is-wrng');
+            let ca = document.getElementByClass('correct');
+            let wa = document.getElementByClass('wrong');
+            correct_element.classList.add('hide');
+            wrong_element.classList.add('hide');
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
 
+                const ans_data = new FormData(form);
+
+                var user_answer = ans_data.get('answer').trim().toLowerCase();
+            
+            
+                if (user_answer !== answer) {
+                    wrong_element.classList.remove('hide');
+                    wa.innerHTML = `Your answer ${user_answer} is wrong, the correct answer was ${answer}...`;
+                } else {
+                    correct_element.classList.remove('hide');
+                    ca.innerHTML = `You answer ${user_answer} is correct!`;
+                }
+           });
+        </script>
     </body>
 </html>

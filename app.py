@@ -50,9 +50,6 @@ ai_params = {
     'temperature': 0.7
 }
 
-answer = ''
-question = ''
-
 month_days = {
     '1': 31,
     '2': 28,
@@ -202,10 +199,10 @@ def random_number_page():
 
 @app.route('/random-num', methods=['POST'])
 def rand_num():
-        min_num = request.form['min'].strip()
-        max_num = request.form['max'].strip()
+        min_num = int(request.form['min'].strip())
+        max_num = int(request.form['max'].strip())
         if min_num < max_num:
-            random_number = random.randint(int(min_num), int(max_num))
+            random_number = random.randint(min_num, max_num)
             return render_template('number.html', hid_or_shw='show', random_number=random_number)
         elif min_num == max_num:
             return render_template('number.html', hid_or_show='show', random_number=min_num)
@@ -294,14 +291,13 @@ def random_task():
 
 @app.route('/random-question')
 def random_question():
-    global answer, question
     try:
         response = requests.get(question_url, headers=question_headers)
         if response.status_code == 200:
             data = response.json()
             question = data[0]['question']
             answer = data[0]['answer'].strip().lower()
-            return render_template('question.html', question=question, hide_or_show='hide', hide_or_not='hide', answer=answer)
+            return render_template('question.html', question=question, answer=answer)
         else:
             data = response.json()
             error_t = data['error']
@@ -310,14 +306,6 @@ def random_question():
         text = f"Error occured: {str(e)}"
         return render_error(text)
 
-@app.route('/answer', methods=['POST'])
-def answer():
-    global answer, question
-    user_ans = request.form['answer'].strip().lower()
-    if user_ans == answer:
-        return render_template('question.html', hide_or_show='show', answer=answer, hide_or_not='hide', question=question)
-    else:
-        return render_template('question.html', hide_or_show='hide', hide_or_not='show', user_ans=user_ans, answer=answer, question=question)
 
 if __name__ == '__main__':
     app.run(debug=True)
