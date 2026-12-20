@@ -50,6 +50,8 @@ ai_params = {
     'temperature': 0.7
 }
 
+answer = ''
+question = ''
 
 month_days = {
     '1': 31,
@@ -297,7 +299,8 @@ def random_question():
         if response.status_code == 200:
             data = response.json()
             question = data[0]['question']
-            return render_template('question.html', question=question)
+            answer = data[0]['answer'].strip().lower()
+            return render_template('question.html', question=question, hide_or_show='hide', hide_or_not='hide', answer=answer)
         else:
             data = response.json()
             error_t = data['error']
@@ -305,6 +308,14 @@ def random_question():
     except Exception as e:
         text = f"Error occured: {str(e)}"
         return render_error(text)
+
+@app.route('/answer')
+def answer():
+    user_ans = request.form['answer'].strip().lower()
+    if user_ans == answer:
+        return render_template('question.html', hide_or_show='show', answer=answer, hide_or_not='hide', question=question)
+    else:
+        return render_template('question.html', hide_or_show='hide', hide_or_not='show', user_ans=user_ans, answer=answer, question=question)
 
 if __name__ == '__main__':
     app.run(debug=True)

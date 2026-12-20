@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Question</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body>
+        <h1 class="wavy-text">Random Question</h1>
+        <div class="content-box">
+            <h1>Question</h1>
+            <p><b>Question: </b>{{ question }}</p>
+            <div>
+                <form method="POST" action="/answer">
+                    <input name="answer" placeholder="Enter answer" id="answer" required>
+                    <button>Submit</button>
+                </form>
+            </div>
+            <div class="{{ hide_or_show }} ans">
+                <p class="correct">You answer {{ answer }} is correct!</p>
+            </div>
+            <div class="{{ hide_or_not }} ans">
+                <p class="wrong">You answer {{ usr_ans }} is wrong. The correct answer is {{ answer }}...</p>
+            </div>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Question</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    </body>
+</html>
