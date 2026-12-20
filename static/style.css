@@ -262,3 +262,30 @@ img{
     background-attachment: fixed;
     background-size: cover;
 }
+
+input{
+    width: 75%;
+    height: 70px;
+    padding: 7px;
+    font-family: 'Fredoka', system-ui;
+    font-size: 20px;
+    border: 2px solid black;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.ans{
+    font-weight: bold;
+    font-size: 22px;
+    width: 85%;
+    display: flex;
+    height: auto;
+    border: 1px solid black;
+    border-radius: 3px;
+    padding: 5px;
+    margin: 5px;
+}
+
+.sbmt-btn{
+    width: 160px;
+}

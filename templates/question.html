@@ -12,8 +12,9 @@
             <p><b>Question: </b>{{ question }}</p>
             <div>
                 <form method="POST" id="q-ans">
+                    <label for="answer">Enter your answer:</label>
                     <input name="answer" placeholder="Enter answer" id="answer" required>
-                    <button type='submit'>Submit</button>
+                    <button type='submit' class="sbmt-btn">Submit</button>
                 </form>
             </div>
             <div class="ans hide" id="ans-is-crrct">
@@ -37,6 +38,8 @@
             let wa = document.getElementById('wrong');
             form.addEventListener('submit', (event) => {
                 event.preventDefault();
+                wrong_element.classList.add('hide');
+                correct_element.classList.add('hide');
 
                 const ans_data = new FormData(form);
 
