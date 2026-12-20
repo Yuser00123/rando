@@ -23,6 +23,13 @@ food_url = "https://www.themealdb.com/api/json/v1/1/random.php"
 
 ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
 AI_API_KEY = os.environ.get('AI_API_KEY')
+
+question_url = "https://api.api-ninjas.com/v1/trivia"
+
+question_headers = {
+    'X-Api-Key': NINJA_API_KEY
+}
+
 ai_headers = {
     'Authorization': f"Bearer {AI_API_KEY}"
 }
@@ -42,6 +49,7 @@ ai_params = {
     'max_tokens': 3000,
     'temperature': 0.7
 }
+
 
 month_days = {
     '1': 31,
@@ -282,6 +290,21 @@ def random_task():
         text = f"Error occured: {str(e)}"
         return render_error(text)
 
+@app.route('/random-question')
+def random_question():
+    try:
+        response = requests.get(question_url, headers=question_headers)
+        if response.status_code == 200:
+            data = response.json()
+            question = data[0]['question']
+            return render_template('question.html', question=question)
+        else:
+            data = response.json()
+            error_t = data['error']
+            return render_error(error_t)
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
 
 if __name__ == '__main__':
     app.run(debug=True)
