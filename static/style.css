@@ -306,10 +306,14 @@ form{
 
 .nbg{
     background: linear-gradient(180deg, #696eff, #f8acff);
+    background-attachment: fixed;
+    background-size: cover;
 }
 
 .numbg{
     background: linear-gradient(180deg, #9bafd9, #103783);
+    background-attachment: fixed;
+    background-size: cover;
 }
 
 .news{
