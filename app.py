@@ -311,7 +311,7 @@ def random_news():
     news_headers = {
         'Authorization': f"Bearer {NEWS_API}" 
     }
-    random_int = random.randint(1, 20)
+    random_int = random.randint(1, 50)
     news_url = f"https://api.currentsapi.services/v1/search?keywords=technology&language=en&page_number={random_int}&page_size=1&has_image=true"
     try:
         response = requests.get(news_url, headers=news_headers)
