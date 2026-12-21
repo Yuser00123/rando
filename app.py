@@ -25,7 +25,8 @@ ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
 AI_API_KEY = os.environ.get('AI_API_KEY')
 
 question_url = "https://api.api-ninjas.com/v1/trivia"
-
+news_url = "https://api.currentsapi.services/v1/search?keywords=technology&language=en&page_number=1&page_size=1&has_image=true"
+NEWS_API = os.environ.get('NEWS_API')
 question_headers = {
     'X-Api-Key': NINJA_API_KEY
 }
@@ -306,6 +307,26 @@ def random_question():
         text = f"Error occured: {str(e)}"
         return render_error(text)
 
+@app.route('/random-news')
+def random_news():
+    news_headers = {
+        'Authorization': f"Bearer {NEWS_API}" 
+    }
+    try:
+        response = requests.get(news_url, headers=news_headers)
+        if response.status_code == 200:
+            data = response.json()
+            title = data['news'][0]['title']
+            description = data['news'][0]['description']
+            read_more = data['news'][0]['url']
+            image_u = data['news'][0]['image']
+            return render_template('news.html', title=title, description=description, read_more=read_more, image_url=image_u)
+        else:
+            data = response.json()
+            text = f"Error {data['status']}: {data['message']}"
+            return render_error(text)
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
 
 if __name__ == '__main__':
     app.run(debug=True)

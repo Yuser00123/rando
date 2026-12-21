@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>News</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+    </head>
+    <body class="nbg">
+        <h1 class="wavy-text">Random News</h1>
+        <div class="content-box">
+            <h1><strong>{{ title }}</strong></h1>
+            <img src="{{ image_url }}">
+            <p class="description">{{ description }}</p>
+            <p class="wiki-link">To know more, <a href="{{ read_more }}">click here!</a></p>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another News</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>
