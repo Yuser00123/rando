@@ -319,3 +319,9 @@ form{
 .news{
     font-size: 21px;
 }
+
+.dtbg{
+    background: linear-gradient(180deg, #b89c93, #8e6865);
+    background-attachment: fixed;
+    background-size: cover;
+}
