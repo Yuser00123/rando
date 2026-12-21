@@ -25,7 +25,6 @@ ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
 AI_API_KEY = os.environ.get('AI_API_KEY')
 
 question_url = "https://api.api-ninjas.com/v1/trivia"
-news_url = "https://api.currentsapi.services/v1/search?keywords=technology&language=en&page_number=1&page_size=1&has_image=true"
 NEWS_API = os.environ.get('NEWS_API')
 question_headers = {
     'X-Api-Key': NINJA_API_KEY
@@ -312,6 +311,8 @@ def random_news():
     news_headers = {
         'Authorization': f"Bearer {NEWS_API}" 
     }
+    random_int = random.randint(1, 20)
+    news_url = f"https://api.currentsapi.services/v1/search?keywords=technology&language=en&page_number={random_int}&page_size=1&has_image=true"
     try:
         response = requests.get(news_url, headers=news_headers)
         if response.status_code == 200:
