@@ -216,7 +216,7 @@ def random_date():
     random_date = random.randint(1, month_days[str(random_month)])
     day_url = f"https://today.zenquotes.io/api/{random_month}/{random_date}"
     try:
-        response = requests.get(day_url, timeout=10)
+        response = requests.get(day_url, timeout=50)
         if response.status_code == 200:
             data = response.json()
             random_data_list = data['data']['Events']
