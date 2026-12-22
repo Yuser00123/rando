@@ -328,6 +328,13 @@ def random_news():
             return render_error(text)
     except Exception as e:
         text = f"Error occured: {str(e)}"
+        return render_error(text)
+
+@app.route('/random-image')
+def random_image():
+    img_url = "https://picsum.photos/200/300"
+    return render_template('image.html', imgurl=img_url)
+
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -325,3 +325,9 @@ form{
     background-attachment: fixed;
     background-size: cover;
 }
+
+.imgbg{
+    background: linear-gradient(180deg, #08203e, #557c93);
+    background-attachment: fixed;
+    background-size: cover;
+}
