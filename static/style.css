@@ -344,3 +344,16 @@ iframe{
     background-attachment: fixed;
     background-size: cover;
 }
+
+audio{
+    display: block;
+    width: 80%;
+    border: 4px solid black;
+    border-radius: 29px;
+}
+
+.sngbg{
+    background: linear-gradient(180deg, #f97d5b, #f9a87b);
+    background-attachment: fixed;
+    background-size: cover;
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Song</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/icon" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body class="sngbg">
+        <h1 class="wavy-text">Random Song</h1>
+        <div class="content-box">
+            <h2>Song</h2>
+            <img src="{{ thumbnail }}" alt="{{ title }}" class="imgc">
+            <div class="ingredients">
+                <p><strong>Title: {{ title }}</strong></p>
+                <p><strong>Genre: {{ genre }}</strong></p>
+            </div>
+            <audio src="{{ mp3 }}" controls></audio>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Song</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

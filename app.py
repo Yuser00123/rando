@@ -29,6 +29,9 @@ NEWS_API = os.environ.get('NEWS_API')
 
 video_url = "https://www.youtube.com/embed/"
 video_id_url = "https://cdn.hackclub.com/01a2a168-e2ac-7c38-9052-a73e31b147e7/embed_ids.json"
+
+song_url = "https://api.freetouse.com/v3/music/tracks/all?limit=1&order=random"
+
 question_headers = {
     'X-Api-Key': NINJA_API_KEY
 }
@@ -350,6 +353,25 @@ def random_video():
         else:
             error_t = "There is an error in fetching video id...Please try again later"
             return render_error(error_t)
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
+
+@app.route('/random-song')
+def random_song():
+    try:
+        response = requests.get(song_url)
+        if response.status_code == 200:
+            data = response.json()
+            title = data["data"][0]["title"]
+            genre = data["data"][0]["genre"]
+            mp3 = data["data"][0]["files"]["mp3"]
+            thumbnail = data["data"][0]["thumbnails"]["lg"]
+            return render_template('song.html', title=title, genre=genre, mp3=mp3, thumbnail=thumbnail)
+        else:
+            data = response.json()
+            error_text = data["error"]["message"]
+            return render_error(error_text)
     except Exception as e:
         text = f"Error occured: {str(e)}"
         return render_error(text)
