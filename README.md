@@ -1,5 +1,5 @@
 # RANDO
-It is a website in which you will get random things like randomfacts, random quotes, ramdom places and more random things.
+It is a website in which you will get random things like random facts, random quotes, ramdom places and more random things.
 
 ![ss](https://cdn.hackclub.com/01a2a3fc-e4bc-7ba6-8027-d2900fbbacce/rando-rosy.vercel.app-2026-12-16-2336.png)
 
