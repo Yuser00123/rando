@@ -26,6 +26,9 @@ AI_API_KEY = os.environ.get('AI_API_KEY')
 
 question_url = "https://api.api-ninjas.com/v1/trivia"
 NEWS_API = os.environ.get('NEWS_API')
+
+video_url = "https://www.youtube.com/embed/"
+video_id_url = "https://cdn.hackclub.com/01a2a168-e2ac-7c38-9052-a73e31b147e7/embed_ids.json"
 question_headers = {
     'X-Api-Key': NINJA_API_KEY
 }
@@ -335,6 +338,21 @@ def random_image():
     img_url = "https://picsum.photos/200/300"
     return render_template('image.html', imgurl=img_url)
 
+@app.route('/random-video')
+def random_video():
+    try:
+        response = requests.get(video_id_url)
+        if response.status_code == 200:
+            data = response.json()
+            random_id = data[random.randint(1, 1420)]
+            final_url = video_url + random_id
+            return render_template('video.html', yt_url=final_url)
+        else:
+            error_t = "There is an error in fetching video id...Please try again later"
+            return render_error(error_t)
+    except Exception as e:
+        text = f"Error occured: {str(e)}"
+        return render_error(text)
 
 if __name__ == '__main__':
     app.run(debug=True)

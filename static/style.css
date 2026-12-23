@@ -331,3 +331,16 @@ form{
     background-attachment: fixed;
     background-size: cover;
 }
+
+iframe{
+    width: 90%;
+    height: auto;
+    border: 2.5px solid black;
+    border-radius: 5px;
+}
+
+.vdbg{
+    background: linear-gradient(180deg, #0e1c26, #2a454b, #294861);
+    background-attachment: fixed;
+    background-size: cover;
+}

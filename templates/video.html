@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Video</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+    </head>
+    <body class="vdbg">
+        <h1 class="wavy-text">Random Video</h1>
+        <div class="content-box">
+            <h1>Video</h1>
+            <iframe src="{{ yt_url }}" reffererpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="btn-container2">
+            <button onclick="window.location.reload()">Get Another Video</button>
+            <button onclick="go_to_home()">Go To Home</button>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>
