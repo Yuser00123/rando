@@ -357,3 +357,11 @@ audio{
     background-attachment: fixed;
     background-size: cover;
 }
+
+.song-info{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    font-size: 20px;
+}
